@@ -9,7 +9,6 @@ export type AdventurePackage = {
   includes: string[];
   image: string;
   imageAlt: string;
-  experienceUrl: string;
   badge?: string;
 };
 
