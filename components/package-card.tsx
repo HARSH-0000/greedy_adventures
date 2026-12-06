@@ -18,7 +18,7 @@ export function PackageCard({ item, onBook }: PackageCardProps) {
         <h4>{item.name}</h4>
         <p>{item.shortDescription}</p>
         <ul>
-          {item.includes.slice(0, 3).map((feature) => <li key={feature}>{feature}</li>)}
+          {item.includes.map((feature) => <li key={feature}>{feature}</li>)}
         </ul>
         <div className="package-card-bottom">
           <div><small>Per person</small><strong>{item.displayPrice}</strong></div>

@@ -1,8 +1,6 @@
 export type AdventurePackage = {
   id: string;
   location: "Pattaya" | "Mount Abu";
-  locationId: "pattaya" | "mount-abu";
-  country: string;
   name: string;
   shortDescription: string;
   currency: "THB" | "INR";
@@ -45,52 +43,49 @@ export const destinations = [
 
 export const adventurePackages: AdventurePackage[] = [
   {
-    id: "pattaya-eco", location: "Pattaya", locationId: "pattaya", country: "Thailand",
+    id: "pattaya-eco", location: "Pattaya",
     name: "ECO", shortDescription: "The standard tandem jump over the Gulf of Thailand. No video.",
     currency: "THB", price: 9500, displayPrice: "฿9,500",
     includes: ["Tandem jump from 13,000 feet", "Certificate", "Insurance"],
     image: pattayaImage, imageAlt: "Tandem skydivers leaving the aircraft in Pattaya",
-    experienceUrl: pattayaUrl, badge: "First jump"
+    badge: "First jump"
   },
   {
-    id: "pattaya-deluxe", location: "Pattaya", locationId: "pattaya", country: "Thailand",
+    id: "pattaya-deluxe", location: "Pattaya",
     name: "Deluxe", shortDescription: "The tandem jump with handycam video coverage.",
     currency: "THB", price: 12500, displayPrice: "฿12,500",
     includes: ["Tandem jump from 13,000 feet", "Handycam video", "Certificate", "Insurance"],
     image: pattayaImage, imageAlt: "Tandem skydivers in freefall above the coastline",
-    experienceUrl: pattayaUrl, badge: "Video included"
+    badge: "Video included"
   },
   {
-    id: "pattaya-vip", location: "Pattaya", locationId: "pattaya", country: "Thailand",
+    id: "pattaya-vip", location: "Pattaya",
     name: "VIP", shortDescription: "Handycam plus personal cameraman coverage, photos and an edited video.",
     currency: "THB", price: 14000, displayPrice: "฿14,000",
     includes: ["Tandem jump from 13,000 feet", "Handycam video", "Personal cameraman", "Photos and edited video", "Certificate", "Insurance"],
     image: pattayaImage, imageAlt: "Tandem pair in freefall over Thailand",
-    experienceUrl: pattayaUrl, badge: "Most coverage"
+    badge: "Most coverage"
   },
   {
-    id: "pattaya-double-cameraman", location: "Pattaya", locationId: "pattaya", country: "Thailand",
+    id: "pattaya-double-cameraman", location: "Pattaya",
     name: "Double Cameraman", shortDescription: "Two personal cameramen, handycam footage, photos and an edited video.",
     currency: "THB", price: 20000, displayPrice: "฿20,000",
     includes: ["Tandem jump from 13,000 feet", "Handycam video", "Two personal cameramen", "Photos and edited video", "Certificate", "Insurance"],
     image: pattayaImage, imageAlt: "Tandem skydivers captured in freefall",
-    experienceUrl: pattayaUrl
   },
   {
-    id: "mount-abu-handycam", location: "Mount Abu", locationId: "mount-abu", country: "India",
+    id: "mount-abu-handycam", location: "Mount Abu",
     name: "Handycam Video", shortDescription: "Tandem jump with instructor-recorded video.",
     currency: "INR", price: 35400, displayPrice: "₹35,400",
     includes: ["Safety briefing and equipment", "Tandem instructor", "Freefall, parachute descent and landing", "First-jump certificate", "Handcam video recording"],
     image: mountAbuImage, imageAlt: "Tandem skydivers above Mount Abu",
-    experienceUrl: mountAbuUrl
   },
   {
-    id: "mount-abu-outside-cameraman", location: "Mount Abu", locationId: "mount-abu", country: "India",
+    id: "mount-abu-outside-cameraman", location: "Mount Abu",
     name: "Outside Cameraman", shortDescription: "Tandem jump filmed by a separate outside cameraman.",
     currency: "INR", price: 47200, displayPrice: "₹47,200",
     includes: ["Safety briefing and equipment", "Tandem instructor", "Freefall, parachute descent and landing", "First-jump certificate", "Outside cameraman coverage"],
     image: mountAbuImage, imageAlt: "A tandem skydiving pair above the Aravalli landscape",
-    experienceUrl: mountAbuUrl
   }
 ];
 

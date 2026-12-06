@@ -2,7 +2,7 @@
 
 import { DefaultChatTransport } from "ai";
 import { useChat } from "@ai-sdk/react";
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { PackageCard } from "@/components/package-card";
 import { MediaGallery } from "@/components/media-gallery";
 import { adventurePackages, type AdventurePackage } from "@/lib/adventure-data";
@@ -38,9 +38,8 @@ export function ChatAssistant() {
     transport: new DefaultChatTransport({ api: "/api/chat" })
   });
 
-  const visiblePackages = useMemo(
-    () => adventurePackages.filter((item) => item.location === destination),
-    [destination]
+  const visiblePackages = adventurePackages.filter(
+    (item) => item.location === destination
   );
 
   useEffect(() => {
@@ -67,10 +66,6 @@ export function ChatAssistant() {
     setSelectedPackage(item);
     setBookingStage("details");
     setBookingNotice("");
-    submitMessage(
-      "I am interested in the " + item.name + " package in " + item.location +
-      ". Help me understand the next step."
-    );
   }
 
   function updateBooking(field: keyof typeof booking, value: string | number) {
@@ -102,7 +97,7 @@ export function ChatAssistant() {
         })
       });
 
-      const result = (await response.json()) as { error?: string; message?: string };
+      const result = (await response.json()) as { error?: string };
       if (!response.ok) {
         throw new Error(result.error || "The booking request could not be saved.");
       }
