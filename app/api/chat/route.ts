@@ -72,7 +72,6 @@ export async function POST(request: Request) {
       context
     ].join("\n"),
     messages: await convertToModelMessages(messages),
-    temperature: 0.2,
     maxOutputTokens: 650
   });
 
