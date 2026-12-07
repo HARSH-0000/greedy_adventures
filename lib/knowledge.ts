@@ -1,4 +1,4 @@
-type KnowledgeDocument = {
+﻿type KnowledgeDocument = {
   title: string;
   keywords: string[];
   content: string;
@@ -72,9 +72,12 @@ function tokenize(value: string) {
   return value.toLowerCase()
     .replace(/[^a-z0-9₹฿]+/g, " ")
     .split(/\s+/)
-    .filter((token) => token.length > 1 && !stopWords.has(token));
+    .filter((token) => {
+      // Allow single-character currency symbols or multi-character tokens
+      const isCurrency = token === "₹" || token === "฿";
+      return (isCurrency || token.length > 1) && !stopWords.has(token);
+    });
 }
-
 export function retrieveKnowledge(query: string, limit = 5) {
   const queryTokens = new Set(tokenize(query));
   if (queryTokens.size === 0) return [];

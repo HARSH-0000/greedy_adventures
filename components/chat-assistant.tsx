@@ -17,19 +17,21 @@ const quickQuestions = [
   "What happens if the weather is bad?"
 ];
 
+const initialBookingState = {
+  fullName: "",
+  email: "",
+  phone: "",
+  date: "",
+  partySize: 1
+};
+
 export function ChatAssistant() {
   const [isOpen, setIsOpen] = useState(true);
   const [input, setInput] = useState("");
   const [destination, setDestination] = useState<DestinationFilter>("Pattaya");
   const [selectedPackage, setSelectedPackage] = useState<AdventurePackage | null>(null);
   const [bookingStage, setBookingStage] = useState<BookingStage>(null);
-  const [booking, setBooking] = useState({
-    fullName: "",
-    email: "",
-    phone: "",
-    date: "",
-    partySize: 1
-  });
+  const [booking, setBooking] = useState(initialBookingState);
   const [bookingNotice, setBookingNotice] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -55,6 +57,14 @@ export function ChatAssistant() {
     });
   }, [messages, bookingStage, bookingNotice]);
 
+  // Reset booking state when booking panel is closed
+  useEffect(() => {
+    if (bookingStage === null) {
+      setBooking(initialBookingState);
+      setBookingNotice("");
+    }
+  }, [bookingStage]);
+
   function submitMessage(text: string) {
     const cleanText = text.trim();
     if (!cleanText || status === "submitted" || status === "streaming") return;
@@ -66,6 +76,7 @@ export function ChatAssistant() {
     setSelectedPackage(item);
     setBookingStage("details");
     setBookingNotice("");
+    setBooking(initialBookingState);
   }
 
   function updateBooking(field: keyof typeof booking, value: string | number) {
@@ -76,6 +87,12 @@ export function ChatAssistant() {
     event.preventDefault();
     setBookingNotice("");
     setBookingStage("review");
+  }
+
+  function closeBookingPanel() {
+    setBookingStage(null);
+    setSelectedPackage(null);
+    setBookingNotice("");
   }
 
   async function confirmBookingRequest() {
@@ -106,6 +123,7 @@ export function ChatAssistant() {
       setBookingNotice(
         "Your request has been recorded. The Greedy Adventures crew must still confirm the date and availability."
       );
+      setBooking(initialBookingState);
       setSelectedPackage(null);
     } catch (submissionError) {
       setBookingNotice(
@@ -246,11 +264,7 @@ export function ChatAssistant() {
               <span>BOOKING REQUEST</span>
               <button
                 className="text-button"
-                onClick={() => {
-                  setBookingStage(null);
-                  setSelectedPackage(null);
-                  setBookingNotice("");
-                }}
+                onClick={closeBookingPanel}
                 type="button"
               >
                 Close
@@ -289,6 +303,9 @@ export function ChatAssistant() {
                       </option>
                     ))}
                   </select>
+                  <small style={{ display: "block", marginTop: "0.25rem", color: "#666" }}>
+                    Weight restrictions apply per person. The crew will confirm eligibility.
+                  </small>
                 </label>
                 <label>
                   Full name

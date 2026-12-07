@@ -1,12 +1,25 @@
 import { createClient } from "@supabase/supabase-js";
-import { z } from "zod";
-import { findPackage } from "@/lib/adventure-data";
+import { z, ZodError } from "zod";
+import { findPackage, validPackageIds } from "@/lib/adventure-data";
 
 export const runtime = "nodejs";
 
 const bookingSchema = z.object({
-  packageId: z.string().min(1),
-  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  packageId: z.string().min(1).refine((id) => validPackageIds.includes(id), "Invalid package selection"),
+  date: z.string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Date must be in YYYY-MM-DD format")
+    .refine((dateString) => {
+      // Validate that the date string represents a valid date
+      const date = new Date(dateString + "T00:00:00");
+      return !isNaN(date.getTime());
+    }, "Invalid date")
+    .refine((dateString) => {
+      // Ensure the date is today or in the future
+      const bookingDate = new Date(dateString + "T00:00:00");
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      return bookingDate >= today;
+    }, "Booking date must be today or in the future"),
   partySize: z.number().int().min(1).max(6),
   fullName: z.string().trim().min(2).max(100),
   email: z.string().trim().email().max(254),
@@ -17,17 +30,17 @@ export async function POST(request: Request) {
   let payload: z.infer<typeof bookingSchema>;
   try {
     payload = bookingSchema.parse(await request.json());
-  } catch {
+  } catch (error) {
+    // Return more specific error message from Zod validation
+    if (error instanceof ZodError) {
+      const firstError = error.issues[0];
+      return Response.json(
+        { error: firstError.message || "Please check the booking details and try again." },
+        { status: 400 }
+      );
+    }
     return Response.json(
       { error: "Please check the booking details and try again." },
-      { status: 400 }
-    );
-  }
-
-  const today = new Date().toISOString().slice(0, 10);
-  if (payload.date < today) {
-    return Response.json(
-      { error: "Choose today or a future date. No request was saved." },
       { status: 400 }
     );
   }

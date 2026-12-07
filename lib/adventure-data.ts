@@ -88,6 +88,15 @@ export const adventurePackages: AdventurePackage[] = [
   }
 ];
 
-export function findPackage(packageId: string) {
+export function findPackage(packageId: string): AdventurePackage | undefined {
+  if (!packageId || typeof packageId !== "string") {
+    return undefined;
+  }
   return adventurePackages.find((item) => item.id === packageId);
 }
+
+export function validatePackageId(packageId: string): boolean {
+  return adventurePackages.some((item) => item.id === packageId);
+}
+
+export const validPackageIds = adventurePackages.map((pkg) => pkg.id);
